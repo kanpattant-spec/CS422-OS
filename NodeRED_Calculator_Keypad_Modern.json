@@ -1,0 +1,107 @@
+[
+  {
+    "id": "577530e9fc9a48ed",
+    "type": "tab",
+    "label": "Calculator - Modern Keypad",
+    "disabled": false,
+    "info": "เครื่องคิดเลขแบบปุ่มกด (Modern UI) ใช้ Dashboard 1: Input จากการกดปุ่ม, Process ใน Function, Output กลับไปแสดงบนหน้าจอ"
+  },
+  {
+    "id": "4e4d270c2dfb4595",
+    "type": "ui_group",
+    "name": "Calculator",
+    "tab": "b1a12d668f104b56",
+    "order": 1,
+    "disp": false,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "2723f96b5dbe4f8c",
+    "type": "ui_template",
+    "z": "577530e9fc9a48ed",
+    "group": "4e4d270c2dfb4595",
+    "name": "Modern Calculator Keypad",
+    "order": 1,
+    "width": 12,
+    "height": 16,
+    "format": "<div class=\"calc-stage\" ng-init=\"historyOpen = false; fullScreen = false\" ng-class=\"{'calc-fullscreen': fullScreen}\">\n  <section class=\"calc-card\" aria-label=\"เครื่องคิดเลข\">\n    <div class=\"calc-topbar\">\n      <button class=\"calc-icon-btn\" type=\"button\" aria-label=\"เต็มหน้าจอ\" ng-click=\"fullScreen = !fullScreen\">⛶</button>\n      <div class=\"calc-brand\">CALCULATOR <span>NODE-RED</span></div>\n      <button class=\"calc-icon-btn\" type=\"button\" aria-label=\"ประวัติการคำนวณ\" ng-click=\"historyOpen = !historyOpen\">◷</button>\n    </div>\n\n    <div class=\"calc-display\" aria-live=\"polite\">\n      <div class=\"calc-expression\">{{(msg.payload && msg.payload.expression) || ' '}}</div>\n      <div class=\"calc-number\" ng-class=\"{'calc-error': msg.payload && msg.payload.error}\">{{(msg.payload && msg.payload.display) || '0'}}</div>\n    </div>\n\n    <div class=\"calc-history\" ng-if=\"historyOpen\">\n      <div class=\"calc-history-head\">\n        <strong>ประวัติการคำนวณ</strong>\n        <button type=\"button\" ng-click=\"send({payload:{key:'CLEAR_HISTORY'}})\">ล้างประวัติ</button>\n      </div>\n      <div class=\"calc-history-empty\" ng-if=\"!(msg.payload && msg.payload.history && msg.payload.history.length)\">ยังไม่มีประวัติ</div>\n      <div class=\"calc-history-row\" ng-repeat=\"entry in (msg.payload.history || []).slice().reverse() track by $index\">{{entry}}</div>\n    </div>\n\n    <div class=\"calc-keypad\">\n      <button class=\"calc-key calc-function\" type=\"button\" ng-click=\"send({payload:{key:'AC'}})\">AC</button>\n      <button class=\"calc-key calc-function\" type=\"button\" ng-click=\"send({payload:{key:'SIGN'}})\">±</button>\n      <button class=\"calc-key calc-function\" type=\"button\" ng-click=\"send({payload:{key:'PERCENT'}})\">%</button>\n      <button class=\"calc-key calc-operator\" type=\"button\" ng-click=\"send({payload:{key:'DIV'}})\">÷</button>\n\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'7'}})\">7</button>\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'8'}})\">8</button>\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'9'}})\">9</button>\n      <button class=\"calc-key calc-operator\" type=\"button\" ng-click=\"send({payload:{key:'MUL'}})\">×</button>\n\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'4'}})\">4</button>\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'5'}})\">5</button>\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'6'}})\">6</button>\n      <button class=\"calc-key calc-operator\" type=\"button\" ng-click=\"send({payload:{key:'SUB'}})\">−</button>\n\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'1'}})\">1</button>\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'2'}})\">2</button>\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'3'}})\">3</button>\n      <button class=\"calc-key calc-operator\" type=\"button\" ng-click=\"send({payload:{key:'ADD'}})\">+</button>\n\n      <button class=\"calc-key calc-number-key calc-zero\" type=\"button\" ng-click=\"send({payload:{key:'0'}})\">0</button>\n      <button class=\"calc-key calc-number-key\" type=\"button\" ng-click=\"send({payload:{key:'DOT'}})\">.</button>\n      <button class=\"calc-key calc-delete\" type=\"button\" aria-label=\"ลบตัวเลขล่าสุด\" ng-click=\"send({payload:{key:'BACK'}})\">⌫</button>\n      <button class=\"calc-key calc-equals\" type=\"button\" ng-click=\"send({payload:{key:'EQUALS'}})\">=</button>\n    </div>\n\n    <div class=\"calc-footer\">INPUT <span>→</span> PROCESS <span>→</span> OUTPUT <small>Powered by Node-RED</small></div>\n  </section>\n</div>\n\n<style>\n/* Dashboard 1 ui_template: all styles are scoped to .calc-stage */\n.calc-stage {\n  width: 100%; min-height: 720px; padding: 28px 18px; box-sizing: border-box;\n  display: flex; align-items: center; justify-content: center;\n  background: linear-gradient(135deg, #3978ef 0%, #4e86f3 58%, #3672e9 100%);\n  border-radius: 18px;\n  font-family: Roboto, \"Noto Sans Thai\", Arial, sans-serif;\n}\n.calc-card {\n  width: min(100%, 820px); box-sizing: border-box; padding: 28px 32px 26px;\n  border-radius: 34px; background: #fff; color: #20242c;\n  box-shadow: 0 22px 60px rgba(20, 52, 113, .22);\n}\n.calc-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }\n.calc-icon-btn {\n  width: 62px; height: 62px; border: 0; border-radius: 20px; background: #f1f3f7;\n  color: #525b6a; font-size: 30px; cursor: pointer; transition: .18s ease;\n}\n.calc-icon-btn:hover { background: #e5ebf7; transform: translateY(-2px); }\n.calc-brand { color: #8a94a6; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-align: center; }\n.calc-brand span { display: block; margin-top: 4px; font-size: 10px; font-weight: 500; letter-spacing: 1.5px; }\n.calc-display {\n  min-height: 220px; padding: 30px 12px 26px; box-sizing: border-box;\n  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end;\n  overflow: hidden;\n}\n.calc-expression { width: 100%; min-height: 28px; color: #8b95a7; text-align: right; font-size: 20px; overflow-wrap: anywhere; }\n.calc-number { width: 100%; color: #20242c; text-align: right; font-size: clamp(58px, 9vw, 96px); font-weight: 400; line-height: 1.08; overflow-wrap: anywhere; }\n.calc-number.calc-error { color: #d34c4c; font-size: clamp(44px, 7vw, 70px); }\n.calc-keypad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }\n.calc-key {\n  min-width: 0; height: 88px; border: 0; border-radius: 22px; cursor: pointer;\n  font-family: inherit; font-size: 30px; font-weight: 600; transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;\n  -webkit-tap-highlight-color: transparent;\n}\n.calc-key:hover { filter: brightness(.98); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(28, 60, 120, .10); }\n.calc-key:active { transform: translateY(1px) scale(.98); }\n.calc-function { background: #edf1f8; color: #3472dc; }\n.calc-number-key { background: #fff; color: #20242c; box-shadow: 0 3px 0 #edf0f5; }\n.calc-operator { background: #3978e8; color: #fff; box-shadow: 0 4px 0 #2d65cc; }\n.calc-delete { background: #faeae8; color: #bd4d45; }\n.calc-equals { background: #59a66a; color: #fff; box-shadow: 0 4px 0 #438953; }\n.calc-zero { grid-column: span 1; }\n.calc-footer { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 24px; color: #6e7c93; font-size: 12px; font-weight: 800; letter-spacing: .8px; }\n.calc-footer span { color: #4b80e7; font-size: 16px; }\n.calc-footer small { flex-basis: 100%; margin-top: 8px; text-align: center; color: #98a2b2; font-size: 11px; font-weight: 400; letter-spacing: 0; }\n.calc-history { margin: -4px 0 18px; padding: 14px 16px; border-radius: 16px; background: #f6f8fc; max-height: 170px; overflow: auto; }\n.calc-history-head { display: flex; align-items: center; justify-content: space-between; color: #39465b; font-size: 14px; }\n.calc-history-head button { border: 0; background: transparent; color: #3978e8; cursor: pointer; font-size: 12px; }\n.calc-history-row { padding: 7px 0; border-bottom: 1px solid #e8edf5; color: #64718a; text-align: right; font-size: 14px; }\n.calc-history-empty { padding: 12px 0 4px; color: #929bad; text-align: center; font-size: 13px; }\n.calc-fullscreen { position: fixed; inset: 0; z-index: 99999; min-height: 100vh; overflow: auto; border-radius: 0; }\n@media (max-width: 650px) {\n  .calc-stage { min-height: calc(100vh - 110px); padding: 12px 8px; border-radius: 12px; }\n  .calc-card { padding: 18px 14px 20px; border-radius: 24px; }\n  .calc-icon-btn { width: 48px; height: 48px; border-radius: 15px; font-size: 24px; }\n  .calc-display { min-height: 170px; padding: 20px 6px; }\n  .calc-keypad { gap: 8px; }\n  .calc-key { height: clamp(58px, 15vw, 76px); border-radius: 17px; font-size: 25px; }\n}\n</style>",
+    "storeOutMessages": true,
+    "fwdInMessages": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 590,
+    "y": 220,
+    "wires": [
+      [
+        "977c2b5a65c342eb"
+      ]
+    ]
+  },
+  {
+    "id": "977c2b5a65c342eb",
+    "type": "function",
+    "z": "577530e9fc9a48ed",
+    "name": "Process - Calculator Logic",
+    "func": "// Calculator: Input จากปุ่มบน Dashboard -> Process -> Output กลับไปที่ ui_template\nconst incoming = (msg.payload && typeof msg.payload === \"object\") ? msg.payload : {};\nconst key = String(incoming.key || \"INIT\");\n\nlet state = context.get(\"calculatorState\");\nif (!state) {\n    state = { display: \"0\", firstValue: null, operator: null, waitingForSecond: false, expression: \"\", history: [], error: false };\n}\n\nfunction cleanNumber(value) {\n    if (!Number.isFinite(value)) return \"Error\";\n    // ลดปัญหาทศนิยมแบบ 0.1 + 0.2 = 0.30000000000000004\n    return String(Number(value.toPrecision(12)));\n}\nfunction symbol(op) {\n    return ({ ADD: \"+\", SUB: \"−\", MUL: \"×\", DIV: \"÷\" })[op] || \"\";\n}\nfunction calculate(a, b, op) {\n    if (op === \"ADD\") return { value: a + b };\n    if (op === \"SUB\") return { value: a - b };\n    if (op === \"MUL\") return { value: a * b };\n    if (op === \"DIV\") {\n        if (b === 0) return { error: \"ไม่สามารถหารด้วยศูนย์ได้\" };\n        return { value: a / b };\n    }\n    return { error: \"ไม่พบเครื่องหมายคำนวณ\" };\n}\nfunction reset() {\n    state = { display: \"0\", firstValue: null, operator: null, waitingForSecond: false, expression: \"\", history: state.history || [], error: false };\n}\nfunction commitResult(a, b, op) {\n    const result = calculate(a, b, op);\n    const expression = `${cleanNumber(a)} ${symbol(op)} ${cleanNumber(b)} =`;\n    state.expression = expression;\n    state.operator = null;\n    state.firstValue = null;\n    state.waitingForSecond = true;\n    if (result.error) {\n        state.display = \"Error\";\n        state.error = true;\n        state.expression = result.error;\n    } else {\n        state.display = cleanNumber(result.value);\n        state.error = false;\n        state.history = (state.history || []).concat([`${expression} ${state.display}`]).slice(-12);\n    }\n}\n\nif (key === \"INIT\") {\n    // ส่งสถานะปัจจุบันไปวาดหน้าเครื่องคิดเลข\n} else if (key === \"CLEAR_HISTORY\") {\n    state.history = [];\n} else if (key === \"AC\") {\n    reset();\n} else if (/^[0-9]$/.test(key)) {\n    if (state.error || state.waitingForSecond) {\n        state.display = key;\n        state.waitingForSecond = false;\n        state.error = false;\n    } else if (state.display === \"0\") {\n        state.display = key;\n    } else if (state.display.replace(\"-\", \"\").length < 14) {\n        state.display += key;\n    }\n} else if (key === \"DOT\") {\n    if (state.error || state.waitingForSecond) {\n        state.display = \"0.\";\n        state.waitingForSecond = false;\n        state.error = false;\n    } else if (!state.display.includes(\".\")) {\n        state.display += \".\";\n    }\n} else if (key === \"SIGN\") {\n    if (!state.error && Number(state.display) !== 0) {\n        state.display = state.display.startsWith(\"-\") ? state.display.slice(1) : \"-\" + state.display;\n    }\n} else if (key === \"PERCENT\") {\n    if (!state.error) {\n        state.display = cleanNumber(Number(state.display) / 100);\n        state.waitingForSecond = false;\n    }\n} else if (key === \"BACK\") {\n    if (!state.error && !state.waitingForSecond) {\n        state.display = state.display.length <= 1 || (state.display.length === 2 && state.display.startsWith(\"-\"))\n            ? \"0\" : state.display.slice(0, -1);\n    }\n} else if ([\"ADD\", \"SUB\", \"MUL\", \"DIV\"].includes(key)) {\n    if (!state.error) {\n        const current = Number(state.display);\n        if (state.operator && !state.waitingForSecond && state.firstValue !== null) {\n            const intermediate = calculate(state.firstValue, current, state.operator);\n            if (intermediate.error) {\n                state.display = \"Error\";\n                state.error = true;\n                state.expression = intermediate.error;\n                state.operator = null;\n                state.firstValue = null;\n                state.waitingForSecond = true;\n            } else {\n                state.firstValue = intermediate.value;\n                state.display = cleanNumber(intermediate.value);\n                state.operator = key;\n                state.expression = `${state.display} ${symbol(key)}`;\n                state.waitingForSecond = true;\n            }\n        } else {\n            state.firstValue = current;\n            state.operator = key;\n            state.expression = `${state.display} ${symbol(key)}`;\n            state.waitingForSecond = true;\n        }\n    }\n} else if (key === \"EQUALS\") {\n    if (!state.error && state.operator && state.firstValue !== null && !state.waitingForSecond) {\n        commitResult(state.firstValue, Number(state.display), state.operator);\n    }\n}\n\ncontext.set(\"calculatorState\", state);\nmsg.payload = {\n    display: state.display,\n    expression: state.expression,\n    history: state.history || [],\n    error: !!state.error\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 860,
+    "y": 300,
+    "wires": [
+      [
+        "2723f96b5dbe4f8c"
+      ]
+    ]
+  },
+  {
+    "id": "eab777eba08f4882",
+    "type": "inject",
+    "z": "577530e9fc9a48ed",
+    "name": "Initialize calculator display",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "",
+    "payload": "{\"key\":\"INIT\"}",
+    "payloadType": "json",
+    "x": 330,
+    "y": 300,
+    "wires": [
+      [
+        "977c2b5a65c342eb"
+      ]
+    ]
+  },
+  {
+    "id": "75e40e0609754a88",
+    "type": "comment",
+    "z": "577530e9fc9a48ed",
+    "name": "IPO: Input = ปุ่มตัวเลข/เครื่องหมาย | Process = Function คำนวณ | Output = แสดงผลบน Dashboard",
+    "info": "กดปุ่มบนหน้า Dashboard เพื่อส่ง key ผ่าน ui_template ไปยัง Function จากนั้น Function ประมวลผลและส่งค่า display กลับมาให้ ui_template แสดงผล",
+    "x": 610,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "b1a12d668f104b56",
+    "type": "ui_tab",
+    "name": "Calculator",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  }
+]
